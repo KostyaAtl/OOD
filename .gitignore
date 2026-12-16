@@ -1,0 +1,22 @@
+# Visual Studio build artifacts and user settings
+.vs/
+x64/
+Debug/
+Release/
+*.obj
+*.ilk
+*.pdb
+*.tlog
+*.lastbuildstate
+*.idb
+*.log
+*.exe
+*.dll
+*.user
+*.opendb
+
+# Program generated output
+output.txt
+
+# Third-party SFML binaries
+**/lib/SFML/
