@@ -30,12 +30,12 @@ Triangle::Triangle(
   const sf::Vector2f& vertex1,
   const sf::Vector2f& vertex2,
   const sf::Vector2f& vertex3)
-  : ShapeDecorator(std::make_unique<sf::ConvexShape>(TRIANGLE_VERTEX_COUNT))
+  : ShapeAdapter(std::make_unique<sf::ConvexShape>(TRIANGLE_VERTEX_COUNT))
   , vertex1_(vertex1)
   , vertex2_(vertex2)
   , vertex3_(vertex3)
 {
-  auto& shape = static_cast<sf::ConvexShape&>(getDecoratedShape());
+  auto& shape = static_cast<sf::ConvexShape&>(getAdaptedShape());
   shape.setPoint(VERTEX_INDEX_0, vertex1_);
   shape.setPoint(VERTEX_INDEX_1, vertex2_);
   shape.setPoint(VERTEX_INDEX_2, vertex3_);

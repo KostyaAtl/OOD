@@ -5,9 +5,9 @@
 
 #include <SFML/Graphics.hpp>
 
-#include "ShapeDecorator.h"
+#include "ShapeAdapter.h"
 
-class Rectangle : public ShapeDecorator
+class Rectangle : public ShapeAdapter
 {
 public:
   Rectangle(float firstX, float firstY, float secondX, float secondY);

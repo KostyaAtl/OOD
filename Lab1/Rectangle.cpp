@@ -21,12 +21,12 @@ Rectangle::Rectangle(
   float firstY,
   float secondX,
   float secondY)
-  : ShapeDecorator(std::make_unique<sf::RectangleShape>())
+  : ShapeAdapter(std::make_unique<sf::RectangleShape>())
   , leftTop_(std::min(firstX, secondX), std::min(firstY, secondY))
   , width_(std::abs(secondX - firstX))
   , height_(std::abs(secondY - firstY))
 {
-  auto& shape = static_cast<sf::RectangleShape&>(getDecoratedShape());
+  auto& shape = static_cast<sf::RectangleShape&>(getAdaptedShape());
   shape.setSize(sf::Vector2f(width_, height_));
   shape.setPosition(leftTop_);
   shape.setFillColor(DEFAULT_FILL_COLOR);

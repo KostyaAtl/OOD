@@ -20,7 +20,7 @@ const float ZERO_RADIUS = 0.0f;
 }
 
 Circle::Circle(float centerX, float centerY, float radius)
-  : ShapeDecorator(std::make_unique<sf::CircleShape>())
+  : ShapeAdapter(std::make_unique<sf::CircleShape>())
   , radius_(radius)
   , center_(centerX, centerY)
 {
@@ -29,7 +29,7 @@ Circle::Circle(float centerX, float centerY, float radius)
     throw std::invalid_argument("Circle radius cannot be negative");
   }
 
-  auto& shape = static_cast<sf::CircleShape&>(getDecoratedShape());
+  auto& shape = static_cast<sf::CircleShape&>(getAdaptedShape());
   shape.setPointCount(CIRCLE_POINT_COUNT);
   shape.setRadius(radius_);
   shape.setPosition(centerX - radius_, centerY - radius_);

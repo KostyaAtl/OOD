@@ -78,7 +78,7 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="ShapeTest.cpp" />
-    <ClCompile Include="ShapeDecorator.cpp" />
+    <ClCompile Include="ShapeAdapter.cpp" />
     <ClCompile Include="Circle.cpp" />
     <ClCompile Include="Rectangle.cpp" />
     <ClCompile Include="Triangle.cpp" />
@@ -87,7 +87,7 @@
   <ItemGroup>
     <ClInclude Include="catch.hpp" />
     <ClInclude Include="IShape.h" />
-    <ClInclude Include="ShapeDecorator.h" />
+    <ClInclude Include="ShapeAdapter.h" />
     <ClInclude Include="Circle.h" />
     <ClInclude Include="Rectangle.h" />
     <ClInclude Include="Triangle.h" />

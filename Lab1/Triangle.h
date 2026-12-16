@@ -5,9 +5,9 @@
 
 #include <SFML/Graphics.hpp>
 
-#include "ShapeDecorator.h"
+#include "ShapeAdapter.h"
 
-class Triangle : public ShapeDecorator
+class Triangle : public ShapeAdapter
 {
 public:
   Triangle(

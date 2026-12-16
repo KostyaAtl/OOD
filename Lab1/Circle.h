@@ -5,9 +5,9 @@
 
 #include <SFML/Graphics.hpp>
 
-#include "ShapeDecorator.h"
+#include "ShapeAdapter.h"
 
-class Circle : public ShapeDecorator
+class Circle : public ShapeAdapter
 {
 public:
   Circle(float centerX, float centerY, float radius);
