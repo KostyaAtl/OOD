@@ -5,9 +5,9 @@
 
 #include <SFML/Graphics.hpp>
 
-#include "ShapeDecorator.h"
+#include "ShapeAdapter.h"
 
-class Rectangle : public ShapeDecorator
+class Rectangle : public ShapeAdapter
 {
 public:
   Rectangle(float firstX, float firstY, float secondX, float secondY);
@@ -16,10 +16,6 @@ public:
   double getArea() const override;
   std::string getName() const override;
   std::string toString() const override;
-
-  sf::FloatRect getBounds() const override;
-  bool isPointInside(const sf::Vector2f& point) const override;
-  void move(const sf::Vector2f& offset) override;
 
   float getWidth() const;
   float getHeight() const;

@@ -15,11 +15,6 @@ public:
   virtual std::string getName() const = 0;
   virtual std::string toString() const = 0;
   virtual void draw(sf::RenderWindow& window) const = 0;
-
-  virtual sf::FloatRect getBounds() const = 0;
-  virtual bool isPointInside(const sf::Vector2f& point) const = 0;
-  virtual void move(const sf::Vector2f& offset) = 0;
-  virtual bool isComposite() const = 0;
 };
 
 #endif

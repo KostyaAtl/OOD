@@ -5,9 +5,9 @@
 
 #include <SFML/Graphics.hpp>
 
-#include "ShapeDecorator.h"
+#include "ShapeAdapter.h"
 
-class Triangle : public ShapeDecorator
+class Triangle : public ShapeAdapter
 {
 public:
   Triangle(
@@ -19,10 +19,6 @@ public:
   double getArea() const override;
   std::string getName() const override;
   std::string toString() const override;
-
-  sf::FloatRect getBounds() const override;
-  bool isPointInside(const sf::Vector2f& point) const override;
-  void move(const sf::Vector2f& offset) override;
 
   sf::Vector2f getVertex1() const;
   sf::Vector2f getVertex2() const;
