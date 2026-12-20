@@ -9,7 +9,7 @@ ShapeAdapter::ShapeAdapter(std::unique_ptr<sf::Shape> shape)
 
 ShapeAdapter::~ShapeAdapter() = default;
 
-void ShapeAdapter::draw(sf::RenderWindow& window) const
+void ShapeAdapter::Draw(sf::RenderWindow& window) const
 {
   if (shape_ != nullptr)
   {
@@ -17,12 +17,12 @@ void ShapeAdapter::draw(sf::RenderWindow& window) const
   }
 }
 
-sf::Shape& ShapeAdapter::getAdaptedShape()
+sf::Shape& ShapeAdapter::GetAdaptedShape()
 {
   return *shape_;
 }
 
-const sf::Shape& ShapeAdapter::getAdaptedShape() const
+const sf::Shape& ShapeAdapter::GetAdaptedShape() const
 {
   return *shape_;
 }

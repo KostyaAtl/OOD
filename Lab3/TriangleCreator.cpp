@@ -16,7 +16,7 @@ const std::size_t TRIANGLE_REQUIRED_POINTS = 3;
 const std::size_t REGEX_GROUP_X = 1;
 const std::size_t REGEX_GROUP_Y = 2;
 
-std::vector<sf::Vector2f> extractPoints(
+std::vector<sf::Vector2f> ExtractPoints(
   const std::string& arguments,
   const std::string& pattern)
 {
@@ -42,16 +42,16 @@ TriangleCreator::TriangleCreator() = default;
 
 TriangleCreator::~TriangleCreator() = default;
 
-TriangleCreator& TriangleCreator::getInstance()
+TriangleCreator& TriangleCreator::GetInstance()
 {
   static TriangleCreator instance;
   return instance;
 }
 
-std::shared_ptr<IShape> TriangleCreator::createShape(
+std::shared_ptr<IShape> TriangleCreator::CreateShape(
   const std::string& arguments) const
 {
-  auto points = extractPoints(arguments, TRIANGLE_POINT_REGEX);
+  auto points = ExtractPoints(arguments, TRIANGLE_POINT_REGEX);
   if (points.size() >= TRIANGLE_REQUIRED_POINTS)
   {
     return std::make_shared<Triangle>(points[0], points[1], points[2]);

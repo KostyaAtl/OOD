@@ -13,7 +13,7 @@ const std::string LABEL_PERIMETER = ": P=";
 const std::string LABEL_AREA = "; S=";
 const std::string NEWLINE_STRING = "\n";
 
-void writeFormattedInfo(
+void WriteFormattedInfo(
   std::ostream& outputStream,
   const std::string& shapeName,
   double perimeter,
@@ -34,29 +34,29 @@ ShapePrintVisitor::ShapePrintVisitor(std::ostream& outputStream)
 
 ShapePrintVisitor::~ShapePrintVisitor() = default;
 
-void ShapePrintVisitor::visit(const Circle& circle)
+void ShapePrintVisitor::Visit(const Circle& circle)
 {
-  writeFormattedInfo(
+  WriteFormattedInfo(
     outputStream_,
-    circle.getName(),
-    circle.getPerimeter(),
-    circle.getArea());
+    circle.GetName(),
+    circle.GetPerimeter(),
+    circle.GetArea());
 }
 
-void ShapePrintVisitor::visit(const Rectangle& rectangle)
+void ShapePrintVisitor::Visit(const Rectangle& rectangle)
 {
-  writeFormattedInfo(
+  WriteFormattedInfo(
     outputStream_,
-    rectangle.getName(),
-    rectangle.getPerimeter(),
-    rectangle.getArea());
+    rectangle.GetName(),
+    rectangle.GetPerimeter(),
+    rectangle.GetArea());
 }
 
-void ShapePrintVisitor::visit(const Triangle& triangle)
+void ShapePrintVisitor::Visit(const Triangle& triangle)
 {
-  writeFormattedInfo(
+  WriteFormattedInfo(
     outputStream_,
-    triangle.getName(),
-    triangle.getPerimeter(),
-    triangle.getArea());
+    triangle.GetName(),
+    triangle.GetPerimeter(),
+    triangle.GetArea());
 }

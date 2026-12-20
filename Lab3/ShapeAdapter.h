@@ -11,11 +11,11 @@ public:
   explicit ShapeAdapter(std::unique_ptr<sf::Shape> shape);
   virtual ~ShapeAdapter();
 
-  void draw(sf::RenderWindow& window) const override;
+  void Draw(sf::RenderWindow& window) const override;
 
 protected:
-  sf::Shape& getAdaptedShape();
-  const sf::Shape& getAdaptedShape() const;
+  sf::Shape& GetAdaptedShape();
+  const sf::Shape& GetAdaptedShape() const;
 
 private:
   std::unique_ptr<sf::Shape> shape_;

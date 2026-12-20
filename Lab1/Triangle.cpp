@@ -1,4 +1,5 @@
 #include <cmath>
+#include <cstddef>
 #include <memory>
 #include <sstream>
 
@@ -18,7 +19,7 @@ const sf::Color DEFAULT_OUTLINE_COLOR = sf::Color::White;
 const sf::Color DEFAULT_FILL_COLOR = sf::Color(255, 127, 80, 180);
 const float DEFAULT_OUTLINE_THICKNESS = 2.0f;
 
-double getDistance(const sf::Vector2f& first, const sf::Vector2f& second)
+double GetDistance(const sf::Vector2f& first, const sf::Vector2f& second)
 {
   double deltaX = static_cast<double>(first.x - second.x);
   double deltaY = static_cast<double>(first.y - second.y);
@@ -35,7 +36,7 @@ Triangle::Triangle(
   , vertex2_(vertex2)
   , vertex3_(vertex3)
 {
-  auto& shape = static_cast<sf::ConvexShape&>(getAdaptedShape());
+  auto& shape = static_cast<sf::ConvexShape&>(GetAdaptedShape());
   shape.setPoint(VERTEX_INDEX_0, vertex1_);
   shape.setPoint(VERTEX_INDEX_1, vertex2_);
   shape.setPoint(VERTEX_INDEX_2, vertex3_);
@@ -44,15 +45,15 @@ Triangle::Triangle(
   shape.setOutlineThickness(DEFAULT_OUTLINE_THICKNESS);
 }
 
-double Triangle::getPerimeter() const
+double Triangle::GetPerimeter() const
 {
-  double sideA = getDistance(vertex1_, vertex2_);
-  double sideB = getDistance(vertex2_, vertex3_);
-  double sideC = getDistance(vertex3_, vertex1_);
+  double sideA = GetDistance(vertex1_, vertex2_);
+  double sideB = GetDistance(vertex2_, vertex3_);
+  double sideC = GetDistance(vertex3_, vertex1_);
   return sideA + sideB + sideC;
 }
 
-double Triangle::getArea() const
+double Triangle::GetArea() const
 {
   double firstTerm = static_cast<double>(vertex1_.x) *
     (static_cast<double>(vertex2_.y) - static_cast<double>(vertex3_.y));
@@ -63,32 +64,32 @@ double Triangle::getArea() const
   return AREA_HALF_MULTIPLIER * std::abs(firstTerm + secondTerm + thirdTerm);
 }
 
-std::string Triangle::getName() const
+std::string Triangle::GetName() const
 {
   return SHAPE_NAME;
 }
 
-std::string Triangle::toString() const
+std::string Triangle::ToString() const
 {
   std::ostringstream outputStream;
-  outputStream << getName() << LABEL_PERIMETER
-               << static_cast<long long>(std::round(getPerimeter()))
+  outputStream << GetName() << LABEL_PERIMETER
+               << static_cast<long long>(std::round(GetPerimeter()))
                << LABEL_AREA
-               << static_cast<long long>(std::round(getArea()));
+               << static_cast<long long>(std::round(GetArea()));
   return outputStream.str();
 }
 
-sf::Vector2f Triangle::getVertex1() const
+sf::Vector2f Triangle::GetVertex1() const
 {
   return vertex1_;
 }
 
-sf::Vector2f Triangle::getVertex2() const
+sf::Vector2f Triangle::GetVertex2() const
 {
   return vertex2_;
 }
 
-sf::Vector2f Triangle::getVertex3() const
+sf::Vector2f Triangle::GetVertex3() const
 {
   return vertex3_;
 }

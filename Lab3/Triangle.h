@@ -15,14 +15,14 @@ public:
     const sf::Vector2f& vertex2,
     const sf::Vector2f& vertex3);
 
-  double getPerimeter() const override;
-  double getArea() const override;
-  std::string getName() const override;
-  void accept(IShapeVisitor& visitor) const override;
+  double GetPerimeter() const override;
+  double GetArea() const override;
+  std::string GetName() const override;
+  void Accept(IShapeVisitor& visitor) const override;
 
-  sf::Vector2f getVertex1() const;
-  sf::Vector2f getVertex2() const;
-  sf::Vector2f getVertex3() const;
+  sf::Vector2f GetVertex1() const;
+  sf::Vector2f GetVertex2() const;
+  sf::Vector2f GetVertex3() const;
 
 private:
   sf::Vector2f vertex1_;

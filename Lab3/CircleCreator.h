@@ -9,14 +9,14 @@
 class CircleCreator : public IShapeCreator
 {
 public:
-  static CircleCreator& getInstance();
+  static CircleCreator& GetInstance();
 
   CircleCreator(const CircleCreator&) = delete;
   CircleCreator& operator=(const CircleCreator&) = delete;
   CircleCreator(CircleCreator&&) = delete;
   CircleCreator& operator=(CircleCreator&&) = delete;
 
-  std::shared_ptr<IShape> createShape(
+  std::shared_ptr<IShape> CreateShape(
     const std::string& arguments) const override;
 
 private:

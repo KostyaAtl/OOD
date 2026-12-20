@@ -16,17 +16,17 @@ public:
   ShapeController();
   ~ShapeController();
 
-  bool readShapes(std::istream& inputStream);
-  bool readShapesFromFile(const std::string& inputFilePath);
+  bool ReadShapes(std::istream& inputStream);
+  bool ReadShapesFromFile(const std::string& inputFilePath);
 
-  bool writeShapesInfo(std::ostream& outputStream) const;
-  bool writeShapesInfoToFile(const std::string& outputFilePath) const;
+  bool WriteShapesInfo(std::ostream& outputStream) const;
+  bool WriteShapesInfoToFile(const std::string& outputFilePath) const;
 
-  const std::vector<std::shared_ptr<IShape>>& getShapes() const;
+  const std::vector<std::shared_ptr<IShape>>& GetShapes() const;
 
-  void renderAll(sf::RenderWindow& window) const;
+  void RenderAll(sf::RenderWindow& window) const;
 
-  std::shared_ptr<IShape> parseShape(const std::string& line) const;
+  std::shared_ptr<IShape> ParseShape(const std::string& line) const;
 
 private:
   std::map<std::string, IShapeCreator*> creators_;

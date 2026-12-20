@@ -12,13 +12,13 @@ class Circle : public ShapeAdapter
 public:
   Circle(float centerX, float centerY, float radius);
 
-  double getPerimeter() const override;
-  double getArea() const override;
-  std::string getName() const override;
-  void accept(IShapeVisitor& visitor) const override;
+  double GetPerimeter() const override;
+  double GetArea() const override;
+  std::string GetName() const override;
+  void Accept(IShapeVisitor& visitor) const override;
 
-  float getRadius() const;
-  sf::Vector2f getCenter() const;
+  float GetRadius() const;
+  sf::Vector2f GetCenter() const;
 
 private:
   float radius_;

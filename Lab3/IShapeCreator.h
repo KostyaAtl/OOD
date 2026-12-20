@@ -11,7 +11,7 @@ class IShapeCreator
 public:
   virtual ~IShapeCreator() = default;
 
-  virtual std::shared_ptr<IShape> createShape(
+  virtual std::shared_ptr<IShape> CreateShape(
     const std::string& arguments) const = 0;
 };
 

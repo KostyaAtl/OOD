@@ -11,9 +11,9 @@ public:
   explicit ShapePrintVisitor(std::ostream& outputStream);
   ~ShapePrintVisitor() override;
 
-  void visit(const Circle& circle) override;
-  void visit(const Rectangle& rectangle) override;
-  void visit(const Triangle& triangle) override;
+  void Visit(const Circle& circle) override;
+  void Visit(const Rectangle& rectangle) override;
+  void Visit(const Triangle& triangle) override;
 
 private:
   std::ostream& outputStream_;

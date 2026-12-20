@@ -83,6 +83,8 @@
     <ClCompile Include="Rectangle.cpp" />
     <ClCompile Include="Triangle.cpp" />
     <ClCompile Include="ShapeController.cpp" />
+    <ClCompile Include="ShapeWindow.cpp" />
+    <ClCompile Include="Application.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="catch.hpp" />
@@ -92,6 +94,8 @@
     <ClInclude Include="Rectangle.h" />
     <ClInclude Include="Triangle.h" />
     <ClInclude Include="ShapeController.h" />
+    <ClInclude Include="ShapeWindow.h" />
+    <ClInclude Include="Application.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
 </Project>

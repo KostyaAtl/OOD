@@ -1,3 +1,4 @@
+#include <cstddef>
 #include <regex>
 
 #include "Circle.h"
@@ -20,13 +21,13 @@ CircleCreator::CircleCreator() = default;
 
 CircleCreator::~CircleCreator() = default;
 
-CircleCreator& CircleCreator::getInstance()
+CircleCreator& CircleCreator::GetInstance()
 {
   static CircleCreator instance;
   return instance;
 }
 
-std::shared_ptr<IShape> CircleCreator::createShape(
+std::shared_ptr<IShape> CircleCreator::CreateShape(
   const std::string& arguments) const
 {
   std::regex centerRegex(CIRCLE_CENTER_REGEX);

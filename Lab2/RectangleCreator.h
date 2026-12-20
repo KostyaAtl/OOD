@@ -9,14 +9,14 @@
 class RectangleCreator : public IShapeCreator
 {
 public:
-  static RectangleCreator& getInstance();
+  static RectangleCreator& GetInstance();
 
   RectangleCreator(const RectangleCreator&) = delete;
   RectangleCreator& operator=(const RectangleCreator&) = delete;
   RectangleCreator(RectangleCreator&&) = delete;
   RectangleCreator& operator=(RectangleCreator&&) = delete;
 
-  std::shared_ptr<IShape> createShape(
+  std::shared_ptr<IShape> CreateShape(
     const std::string& arguments) const override;
 
 private:

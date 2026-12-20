@@ -1,4 +1,5 @@
 #include <cmath>
+#include <cstddef>
 #include <memory>
 #include <sstream>
 #include <stdexcept>
@@ -29,7 +30,7 @@ Circle::Circle(float centerX, float centerY, float radius)
     throw std::invalid_argument("Circle radius cannot be negative");
   }
 
-  auto& shape = static_cast<sf::CircleShape&>(getAdaptedShape());
+  auto& shape = static_cast<sf::CircleShape&>(GetAdaptedShape());
   shape.setPointCount(CIRCLE_POINT_COUNT);
   shape.setRadius(radius_);
   shape.setPosition(centerX - radius_, centerY - radius_);
@@ -38,38 +39,38 @@ Circle::Circle(float centerX, float centerY, float radius)
   shape.setOutlineThickness(DEFAULT_OUTLINE_THICKNESS);
 }
 
-double Circle::getPerimeter() const
+double Circle::GetPerimeter() const
 {
   return PERIMETER_MULTIPLIER * PI * static_cast<double>(radius_);
 }
 
-double Circle::getArea() const
+double Circle::GetArea() const
 {
   double radiusValue = static_cast<double>(radius_);
   return PI * radiusValue * radiusValue;
 }
 
-std::string Circle::getName() const
+std::string Circle::GetName() const
 {
   return SHAPE_NAME;
 }
 
-std::string Circle::toString() const
+std::string Circle::ToString() const
 {
   std::ostringstream outputStream;
-  outputStream << getName() << LABEL_PERIMETER
-               << static_cast<long long>(std::round(getPerimeter()))
+  outputStream << GetName() << LABEL_PERIMETER
+               << static_cast<long long>(std::round(GetPerimeter()))
                << LABEL_AREA
-               << static_cast<long long>(std::round(getArea()));
+               << static_cast<long long>(std::round(GetArea()));
   return outputStream.str();
 }
 
-float Circle::getRadius() const
+float Circle::GetRadius() const
 {
   return radius_;
 }
 
-sf::Vector2f Circle::getCenter() const
+sf::Vector2f Circle::GetCenter() const
 {
   return center_;
 }

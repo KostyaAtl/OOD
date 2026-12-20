@@ -9,14 +9,14 @@
 class TriangleCreator : public IShapeCreator
 {
 public:
-  static TriangleCreator& getInstance();
+  static TriangleCreator& GetInstance();
 
   TriangleCreator(const TriangleCreator&) = delete;
   TriangleCreator& operator=(const TriangleCreator&) = delete;
   TriangleCreator(TriangleCreator&&) = delete;
   TriangleCreator& operator=(TriangleCreator&&) = delete;
 
-  std::shared_ptr<IShape> createShape(
+  std::shared_ptr<IShape> CreateShape(
     const std::string& arguments) const override;
 
 private:

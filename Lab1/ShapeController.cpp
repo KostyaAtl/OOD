@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <cstddef>
 #include <fstream>
 #include <regex>
 
@@ -33,7 +34,7 @@ const std::size_t REGEX_GROUP_Y = 2;
 const std::size_t REGEX_GROUP_RADIUS = 1;
 const float ZERO_RADIUS = 0.0f;
 
-std::vector<sf::Vector2f> extractPoints(
+std::vector<sf::Vector2f> ExtractPoints(
   const std::string& arguments,
   const std::string& pattern)
 {
@@ -59,7 +60,7 @@ ShapeController::ShapeController() = default;
 
 ShapeController::~ShapeController() = default;
 
-bool ShapeController::readShapes(std::istream& inputStream)
+bool ShapeController::ReadShapes(std::istream& inputStream)
 {
   std::string line;
   while (std::getline(inputStream, line))
@@ -69,7 +70,7 @@ bool ShapeController::readShapes(std::istream& inputStream)
       continue;
     }
 
-    auto shape = parseShape(line);
+    auto shape = ParseShape(line);
     if (shape != nullptr)
     {
       shapes_.push_back(shape);
@@ -78,17 +79,17 @@ bool ShapeController::readShapes(std::istream& inputStream)
   return true;
 }
 
-bool ShapeController::readShapesFromFile(const std::string& inputFilePath)
+bool ShapeController::ReadShapesFromFile(const std::string& inputFilePath)
 {
   std::ifstream inputFile(inputFilePath);
   if (!inputFile.is_open())
   {
     return false;
   }
-  return readShapes(inputFile);
+  return ReadShapes(inputFile);
 }
 
-bool ShapeController::writeShapesInfo(std::ostream& outputStream) const
+bool ShapeController::WriteShapesInfo(std::ostream& outputStream) const
 {
   std::for_each(
     shapes_.begin(),
@@ -97,13 +98,13 @@ bool ShapeController::writeShapesInfo(std::ostream& outputStream) const
     {
       if (shape != nullptr)
       {
-        outputStream << shape->toString() << NEWLINE_STRING;
+        outputStream << shape->ToString() << NEWLINE_STRING;
       }
     });
   return true;
 }
 
-bool ShapeController::writeShapesInfoToFile(
+bool ShapeController::WriteShapesInfoToFile(
   const std::string& outputFilePath) const
 {
   std::ofstream outputFile(outputFilePath);
@@ -111,15 +112,15 @@ bool ShapeController::writeShapesInfoToFile(
   {
     return false;
   }
-  return writeShapesInfo(outputFile);
+  return WriteShapesInfo(outputFile);
 }
 
-const std::vector<std::shared_ptr<IShape>>& ShapeController::getShapes() const
+const std::vector<std::shared_ptr<IShape>>& ShapeController::GetShapes() const
 {
   return shapes_;
 }
 
-void ShapeController::renderAll(sf::RenderWindow& window) const
+void ShapeController::RenderAll(sf::RenderWindow& window) const
 {
   std::for_each(
     shapes_.begin(),
@@ -128,12 +129,12 @@ void ShapeController::renderAll(sf::RenderWindow& window) const
     {
       if (shape != nullptr)
       {
-        shape->draw(window);
+        shape->Draw(window);
       }
     });
 }
 
-std::shared_ptr<IShape> ShapeController::parseShape(
+std::shared_ptr<IShape> ShapeController::ParseShape(
   const std::string& line) const
 {
   auto delimiterPosition = line.find(SHAPE_DELIMITER);
@@ -155,24 +156,24 @@ std::shared_ptr<IShape> ShapeController::parseShape(
 
   if (shapeType == SHAPE_TYPE_TRIANGLE)
   {
-    return parseTriangle(arguments);
+    return ParseTriangle(arguments);
   }
   else if (shapeType == SHAPE_TYPE_RECTANGLE)
   {
-    return parseRectangle(arguments);
+    return ParseRectangle(arguments);
   }
   else if (shapeType == SHAPE_TYPE_CIRCLE)
   {
-    return parseCircle(arguments);
+    return ParseCircle(arguments);
   }
 
   return nullptr;
 }
 
-std::shared_ptr<IShape> ShapeController::parseTriangle(
+std::shared_ptr<IShape> ShapeController::ParseTriangle(
   const std::string& arguments) const
 {
-  auto points = extractPoints(arguments, TRIANGLE_POINT_REGEX);
+  auto points = ExtractPoints(arguments, TRIANGLE_POINT_REGEX);
   if (points.size() >= TRIANGLE_REQUIRED_POINTS)
   {
     return std::make_shared<Triangle>(points[0], points[1], points[2]);
@@ -180,10 +181,10 @@ std::shared_ptr<IShape> ShapeController::parseTriangle(
   return nullptr;
 }
 
-std::shared_ptr<IShape> ShapeController::parseRectangle(
+std::shared_ptr<IShape> ShapeController::ParseRectangle(
   const std::string& arguments) const
 {
-  auto points = extractPoints(arguments, RECTANGLE_POINT_REGEX);
+  auto points = ExtractPoints(arguments, RECTANGLE_POINT_REGEX);
   if (points.size() >= RECTANGLE_REQUIRED_POINTS)
   {
     return std::make_shared<Rectangle>(
@@ -195,7 +196,7 @@ std::shared_ptr<IShape> ShapeController::parseRectangle(
   return nullptr;
 }
 
-std::shared_ptr<IShape> ShapeController::parseCircle(
+std::shared_ptr<IShape> ShapeController::ParseCircle(
   const std::string& arguments) const
 {
   std::regex centerRegex(CIRCLE_CENTER_REGEX);

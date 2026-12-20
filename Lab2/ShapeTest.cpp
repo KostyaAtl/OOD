@@ -10,6 +10,7 @@
 #include <string>
 #include <type_traits>
 
+#include "Application.h"
 #include "Circle.h"
 #include "CircleCreator.h"
 #include "IShapeCreator.h"
@@ -27,16 +28,16 @@ const double EPSILON = 0.001;
 
 TEST_CASE("Creators implement Meyers Singleton and forbid copying or moving")
 {
-  CircleCreator& circleFirst = CircleCreator::getInstance();
-  CircleCreator& circleSecond = CircleCreator::getInstance();
+  CircleCreator& circleFirst = CircleCreator::GetInstance();
+  CircleCreator& circleSecond = CircleCreator::GetInstance();
   CHECK(&circleFirst == &circleSecond);
 
-  RectangleCreator& rectangleFirst = RectangleCreator::getInstance();
-  RectangleCreator& rectangleSecond = RectangleCreator::getInstance();
+  RectangleCreator& rectangleFirst = RectangleCreator::GetInstance();
+  RectangleCreator& rectangleSecond = RectangleCreator::GetInstance();
   CHECK(&rectangleFirst == &rectangleSecond);
 
-  TriangleCreator& triangleFirst = TriangleCreator::getInstance();
-  TriangleCreator& triangleSecond = TriangleCreator::getInstance();
+  TriangleCreator& triangleFirst = TriangleCreator::GetInstance();
+  TriangleCreator& triangleSecond = TriangleCreator::GetInstance();
   CHECK(&triangleFirst == &triangleSecond);
 
   CHECK_FALSE(std::is_default_constructible<CircleCreator>::value);
@@ -60,77 +61,77 @@ TEST_CASE("Creators implement Meyers Singleton and forbid copying or moving")
 
 TEST_CASE("CircleCreator creates Circle polymorphically via IShapeCreator")
 {
-  IShapeCreator& creator = CircleCreator::getInstance();
+  IShapeCreator& creator = CircleCreator::GetInstance();
 
-  auto circle = creator.createShape("C=100,100; R=50");
+  auto circle = creator.CreateShape("C=100,100; R=50");
   REQUIRE(circle != nullptr);
-  CHECK(circle->getName() == "CIRCLE");
-  CHECK(circle->getPerimeter() == Approx(314.159265).epsilon(EPSILON));
-  CHECK(circle->getArea() == Approx(7853.98163).epsilon(EPSILON));
-  CHECK(circle->toString() == "CIRCLE: P=314; S=7854");
+  CHECK(circle->GetName() == "CIRCLE");
+  CHECK(circle->GetPerimeter() == Approx(314.159265).epsilon(EPSILON));
+  CHECK(circle->GetArea() == Approx(7853.98163).epsilon(EPSILON));
+  CHECK(circle->ToString() == "CIRCLE: P=314; S=7854");
 
-  auto zeroCircle = creator.createShape("C=-25,40; R=0");
+  auto zeroCircle = creator.CreateShape("C=-25,40; R=0");
   REQUIRE(zeroCircle != nullptr);
-  CHECK(zeroCircle->toString() == "CIRCLE: P=0; S=0");
+  CHECK(zeroCircle->ToString() == "CIRCLE: P=0; S=0");
 
-  CHECK(creator.createShape("C=10,10; R=-5") == nullptr);
-  CHECK(creator.createShape("C=10,10") == nullptr);
-  CHECK(creator.createShape("R=20") == nullptr);
-  CHECK(creator.createShape("") == nullptr);
+  CHECK(creator.CreateShape("C=10,10; R=-5") == nullptr);
+  CHECK(creator.CreateShape("C=10,10") == nullptr);
+  CHECK(creator.CreateShape("R=20") == nullptr);
+  CHECK(creator.CreateShape("") == nullptr);
 }
 
 TEST_CASE("RectangleCreator creates Rectangle polymorphically")
 {
-  IShapeCreator& creator = RectangleCreator::getInstance();
+  IShapeCreator& creator = RectangleCreator::GetInstance();
 
-  auto rectangle = creator.createShape("P1=200,200; P2=300,300;");
+  auto rectangle = creator.CreateShape("P1=200,200; P2=300,300;");
   REQUIRE(rectangle != nullptr);
-  CHECK(rectangle->getName() == "RECTANGLE");
-  CHECK(rectangle->getPerimeter() == Approx(400.0));
-  CHECK(rectangle->getArea() == Approx(10000.0));
-  CHECK(rectangle->toString() == "RECTANGLE: P=400; S=10000");
+  CHECK(rectangle->GetName() == "RECTANGLE");
+  CHECK(rectangle->GetPerimeter() == Approx(400.0));
+  CHECK(rectangle->GetArea() == Approx(10000.0));
+  CHECK(rectangle->ToString() == "RECTANGLE: P=400; S=10000");
 
-  auto reversed = creator.createShape("P1=300,400; P2=100,150");
+  auto reversed = creator.CreateShape("P1=300,400; P2=100,150");
   REQUIRE(reversed != nullptr);
-  CHECK(reversed->getPerimeter() == Approx(900.0));
-  CHECK(reversed->getArea() == Approx(50000.0));
+  CHECK(reversed->GetPerimeter() == Approx(900.0));
+  CHECK(reversed->GetArea() == Approx(50000.0));
 
-  CHECK(creator.createShape("P1=10,10") == nullptr);
-  CHECK(creator.createShape("invalid") == nullptr);
+  CHECK(creator.CreateShape("P1=10,10") == nullptr);
+  CHECK(creator.CreateShape("invalid") == nullptr);
 }
 
 TEST_CASE("TriangleCreator creates Triangle polymorphically")
 {
-  IShapeCreator& creator = TriangleCreator::getInstance();
+  IShapeCreator& creator = TriangleCreator::GetInstance();
 
-  auto triangle = creator.createShape("P1=0,0; P2=30,0; P3:0, 40");
+  auto triangle = creator.CreateShape("P1=0,0; P2=30,0; P3:0, 40");
   REQUIRE(triangle != nullptr);
-  CHECK(triangle->getName() == "TRIANGLE");
-  CHECK(triangle->getPerimeter() == Approx(120.0));
-  CHECK(triangle->getArea() == Approx(600.0));
-  CHECK(triangle->toString() == "TRIANGLE: P=120; S=600");
+  CHECK(triangle->GetName() == "TRIANGLE");
+  CHECK(triangle->GetPerimeter() == Approx(120.0));
+  CHECK(triangle->GetArea() == Approx(600.0));
+  CHECK(triangle->ToString() == "TRIANGLE: P=120; S=600");
 
-  auto collinear = creator.createShape("P1=100,100; P2=200,200; P3:150, 150");
+  auto collinear = creator.CreateShape("P1=100,100; P2=200,200; P3:150, 150");
   REQUIRE(collinear != nullptr);
-  CHECK(collinear->getArea() == Approx(0.0));
-  CHECK(collinear->toString() == "TRIANGLE: P=283; S=0");
+  CHECK(collinear->GetArea() == Approx(0.0));
+  CHECK(collinear->ToString() == "TRIANGLE: P=283; S=0");
 
-  CHECK(creator.createShape("P1=0,0; P2=10,10") == nullptr);
-  CHECK(creator.createShape("") == nullptr);
+  CHECK(creator.CreateShape("P1=0,0; P2=10,10") == nullptr);
+  CHECK(creator.CreateShape("") == nullptr);
 }
 
 TEST_CASE("Circle calculates geometry and rejects negative radius")
 {
   Circle circle(100.0f, 100.0f, 50.0f);
-  CHECK(circle.getRadius() == Approx(50.0f));
-  CHECK(circle.getCenter().x == Approx(100.0f));
-  CHECK(circle.getCenter().y == Approx(100.0f));
-  CHECK(circle.getPerimeter() == Approx(314.159265).epsilon(EPSILON));
-  CHECK(circle.getArea() == Approx(7853.98163).epsilon(EPSILON));
+  CHECK(circle.GetRadius() == Approx(50.0f));
+  CHECK(circle.GetCenter().x == Approx(100.0f));
+  CHECK(circle.GetCenter().y == Approx(100.0f));
+  CHECK(circle.GetPerimeter() == Approx(314.159265).epsilon(EPSILON));
+  CHECK(circle.GetArea() == Approx(7853.98163).epsilon(EPSILON));
 
   Circle zeroCircle(-10.0f, -20.0f, 0.0f);
-  CHECK(zeroCircle.getPerimeter() == Approx(0.0));
-  CHECK(zeroCircle.getArea() == Approx(0.0));
+  CHECK(zeroCircle.GetPerimeter() == Approx(0.0));
+  CHECK(zeroCircle.GetArea() == Approx(0.0));
 
   CHECK_THROWS_AS(Circle(0.0f, 0.0f, -2.0f), std::invalid_argument);
 }
@@ -138,20 +139,20 @@ TEST_CASE("Circle calculates geometry and rejects negative radius")
 TEST_CASE("Rectangle normalizes coordinates and handles degenerate cases")
 {
   Rectangle reversed(300.0f, 400.0f, 100.0f, 150.0f);
-  CHECK(reversed.getLeftTop().x == Approx(100.0f));
-  CHECK(reversed.getLeftTop().y == Approx(150.0f));
-  CHECK(reversed.getWidth() == Approx(200.0f));
-  CHECK(reversed.getHeight() == Approx(250.0f));
-  CHECK(reversed.getPerimeter() == Approx(900.0));
-  CHECK(reversed.getArea() == Approx(50000.0));
+  CHECK(reversed.GetLeftTop().x == Approx(100.0f));
+  CHECK(reversed.GetLeftTop().y == Approx(150.0f));
+  CHECK(reversed.GetWidth() == Approx(200.0f));
+  CHECK(reversed.GetHeight() == Approx(250.0f));
+  CHECK(reversed.GetPerimeter() == Approx(900.0));
+  CHECK(reversed.GetArea() == Approx(50000.0));
 
   Rectangle zeroWidth(10.0f, 20.0f, 10.0f, 70.0f);
-  CHECK(zeroWidth.getPerimeter() == Approx(100.0));
-  CHECK(zeroWidth.getArea() == Approx(0.0));
+  CHECK(zeroWidth.GetPerimeter() == Approx(100.0));
+  CHECK(zeroWidth.GetArea() == Approx(0.0));
 
   Rectangle singlePoint(15.0f, 25.0f, 15.0f, 25.0f);
-  CHECK(singlePoint.getPerimeter() == Approx(0.0));
-  CHECK(singlePoint.getArea() == Approx(0.0));
+  CHECK(singlePoint.GetPerimeter() == Approx(0.0));
+  CHECK(singlePoint.GetArea() == Approx(0.0));
 }
 
 TEST_CASE("Triangle calculates area regardless of vertex winding order")
@@ -163,17 +164,17 @@ TEST_CASE("Triangle calculates area regardless of vertex winding order")
   Triangle triangleCcw(vertex1, vertex2, vertex3);
   Triangle triangleCw(vertex1, vertex3, vertex2);
 
-  CHECK(triangleCcw.getPerimeter() == Approx(120.0));
-  CHECK(triangleCcw.getArea() == Approx(600.0));
-  CHECK(triangleCw.getPerimeter() == Approx(120.0));
-  CHECK(triangleCw.getArea() == Approx(600.0));
+  CHECK(triangleCcw.GetPerimeter() == Approx(120.0));
+  CHECK(triangleCcw.GetArea() == Approx(600.0));
+  CHECK(triangleCw.GetPerimeter() == Approx(120.0));
+  CHECK(triangleCw.GetArea() == Approx(600.0));
 
   Triangle coincident(
     sf::Vector2f(50.0f, 50.0f),
     sf::Vector2f(50.0f, 50.0f),
     sf::Vector2f(50.0f, 50.0f));
-  CHECK(coincident.getPerimeter() == Approx(0.0));
-  CHECK(coincident.getArea() == Approx(0.0));
+  CHECK(coincident.GetPerimeter() == Approx(0.0));
+  CHECK(coincident.GetArea() == Approx(0.0));
 }
 
 TEST_CASE("ShapeController delegates parsing to singleton creators")
@@ -189,13 +190,13 @@ TEST_CASE("ShapeController delegates parsing to singleton creators")
 
   std::istringstream inputStream(inputData);
   ShapeController controller;
-  REQUIRE(controller.readShapes(inputStream));
+  REQUIRE(controller.ReadShapes(inputStream));
 
-  const auto& shapes = controller.getShapes();
+  const auto& shapes = controller.GetShapes();
   REQUIRE(shapes.size() == 4);
 
   std::ostringstream outputStream;
-  REQUIRE(controller.writeShapesInfo(outputStream));
+  REQUIRE(controller.WriteShapesInfo(outputStream));
 
   std::string expectedOutput =
     "CIRCLE: P=63; S=314\n"
@@ -210,10 +211,10 @@ TEST_CASE("ShapeController handles empty streams, missing files and round-trip")
 {
   ShapeController controller;
   std::istringstream emptyStream("");
-  REQUIRE(controller.readShapes(emptyStream));
-  CHECK(controller.getShapes().empty());
+  REQUIRE(controller.ReadShapes(emptyStream));
+  CHECK(controller.GetShapes().empty());
 
-  CHECK_FALSE(controller.readShapesFromFile("missing_lab2_file_999.txt"));
+  CHECK_FALSE(controller.ReadShapesFromFile("missing_lab2_file_999.txt"));
 
   const std::string testInputPath = "temp_lab2_test_in.txt";
   const std::string testOutputPath = "temp_lab2_test_out.txt";
@@ -224,9 +225,9 @@ TEST_CASE("ShapeController handles empty streams, missing files and round-trip")
     inputFile << "RECTANGLE: P1=0,0; P2=10,20\n";
   }
 
-  REQUIRE(controller.readShapesFromFile(testInputPath));
-  REQUIRE(controller.getShapes().size() == 2);
-  REQUIRE(controller.writeShapesInfoToFile(testOutputPath));
+  REQUIRE(controller.ReadShapesFromFile(testInputPath));
+  REQUIRE(controller.GetShapes().size() == 2);
+  REQUIRE(controller.WriteShapesInfoToFile(testOutputPath));
 
   std::ifstream resultFile(testOutputPath);
   std::string line1;
@@ -237,6 +238,50 @@ TEST_CASE("ShapeController handles empty streams, missing files and round-trip")
   CHECK(line2 == "RECTANGLE: P=60; S=200");
 
   resultFile.close();
+  std::remove(testInputPath.c_str());
+  std::remove(testOutputPath.c_str());
+}
+
+TEST_CASE("Application runs headless flow and reports missing files")
+{
+  std::string programName = "Lab2.exe";
+  std::string testInputPath = "temp_lab2_app_in.txt";
+  std::string testOutputPath = "temp_lab2_app_out.txt";
+  std::string missingInputPath = "missing_lab2_app_999.txt";
+  std::string headlessFlag = "--headless";
+
+  {
+    std::ofstream inputFile(testInputPath);
+    inputFile << "CIRCLE: C=0,0; R=10\n";
+    inputFile << "RECTANGLE: P1=0,0; P2=10,20\n";
+  }
+
+  char* validArgs[] = {
+    programName.data(),
+    testInputPath.data(),
+    testOutputPath.data(),
+    headlessFlag.data()
+  };
+  Application application;
+  CHECK(application.Run(4, validArgs) == 0);
+
+  std::ifstream resultFile(testOutputPath);
+  std::string line1;
+  std::string line2;
+  std::getline(resultFile, line1);
+  std::getline(resultFile, line2);
+  CHECK(line1 == "CIRCLE: P=63; S=314");
+  CHECK(line2 == "RECTANGLE: P=60; S=200");
+  resultFile.close();
+
+  char* missingArgs[] = {
+    programName.data(),
+    missingInputPath.data(),
+    testOutputPath.data(),
+    headlessFlag.data()
+  };
+  CHECK(application.Run(4, missingArgs) == 1);
+
   std::remove(testInputPath.c_str());
   std::remove(testOutputPath.c_str());
 }

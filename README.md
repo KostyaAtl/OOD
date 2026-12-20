@@ -3,9 +3,11 @@
 Репозиторий с лабораторными работами на C++17 и SFML 2 (Visual Studio 2022, x64) по программе **«на оценку 3»** (полная версия ЛР2 с паттерном Composite сохранена в ветке `grade-4`).
 
 ## Структура (`main`)
-- `Lab1/` — Лабораторная работа №1: иерархия геометрических фигур (`Circle`, `Rectangle`, `Triangle`), паттерн **Adapter** (`ShapeAdapter`) над `sf::Shape`, расчёт периметра и площади, чтение/запись текстовых файлов, визуализация в SFML, модульные тесты Catch2 (`Lab1Test`) и `Lab1/test.bat`.
-- `Lab2/` — Лабораторная работа №2 (программа на оценку 3): рефакторинг ЛР1 с использованием паттернов **Factory Method** (`IShapeCreator`) и **Meyers' Singleton** (`CircleCreator`, `RectangleCreator`, `TriangleCreator`). Создание фигур в `ShapeController` выполняется только через создателей-синглтонов. Включает модульные тесты Catch2 (`Lab2Test`) и `Lab2/test.bat`.
-- `Lab3/` — Лабораторная работа №3 (программа на оценку 3): рефакторинг ЛР2 с использованием паттерна **Visitor** (`IShapeVisitor`, `ShapePrintVisitor`) и двойной диспетчеризации (`IShape::accept`) для печати периметра и площади геометрических фигур с сохранением создателей-синглтонов (`IShapeCreator`, `CircleCreator`, `RectangleCreator`, `TriangleCreator`). Включает модульные тесты Catch2 (`Lab3Test`) и `Lab3/test.bat`.
+Во всех трёх работах `main.cpp` не зависит от SFML (7 строк): разбор аргументов и сценарий запуска вынесены в `Application`, работа с окном SFML — в `ShapeWindow`, все методы и функции оформлены в `PascalCase`.
+
+- `Lab1/` — Лабораторная работа №1: иерархия геометрических фигур (`Circle`, `Rectangle`, `Triangle`), паттерн **Adapter** (`ShapeAdapter`) над `sf::Shape`, расчёт периметра и площади, чтение/запись текстовых файлов, визуализация в `ShapeWindow` (SFML), `Application`, модульные тесты Catch2 (`Lab1Test`) и `Lab1/test.bat`.
+- `Lab2/` — Лабораторная работа №2 (программа на оценку 3): рефакторинг ЛР1 с использованием паттернов **Factory Method** (`IShapeCreator`) и **Meyers' Singleton** (`CircleCreator`, `RectangleCreator`, `TriangleCreator`). Создание фигур в `ShapeController` выполняется только через создателей-синглтонов. Включает `Application`, `ShapeWindow`, модульные тесты Catch2 (`Lab2Test`) и `Lab2/test.bat`.
+- `Lab3/` — Лабораторная работа №3 (программа на оценку 3): рефакторинг ЛР2 с использованием паттерна **Visitor** (`IShapeVisitor`, `ShapePrintVisitor`) и двойной диспетчеризации (`IShape::Accept`) для печати периметра и площади геометрических фигур с сохранением создателей-синглтонов (`IShapeCreator`, `CircleCreator`, `RectangleCreator`, `TriangleCreator`). Включает `Application`, `ShapeWindow`, модульные тесты Catch2 (`Lab3Test`) и `Lab3/test.bat`.
 
 ## Сборка и запуск тестов
 1. Поместите SFML 2 (папки `include`, `lib`, `bin`) в `Lab1/lib/SFML`, `Lab2/lib/SFML` и `Lab3/lib/SFML` (исключены из репозитория в `.gitignore`).

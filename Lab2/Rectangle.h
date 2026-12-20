@@ -12,14 +12,14 @@ class Rectangle : public ShapeAdapter
 public:
   Rectangle(float firstX, float firstY, float secondX, float secondY);
 
-  double getPerimeter() const override;
-  double getArea() const override;
-  std::string getName() const override;
-  std::string toString() const override;
+  double GetPerimeter() const override;
+  double GetArea() const override;
+  std::string GetName() const override;
+  std::string ToString() const override;
 
-  float getWidth() const;
-  float getHeight() const;
-  sf::Vector2f getLeftTop() const;
+  float GetWidth() const;
+  float GetHeight() const;
+  sf::Vector2f GetLeftTop() const;
 
 private:
   sf::Vector2f leftTop_;

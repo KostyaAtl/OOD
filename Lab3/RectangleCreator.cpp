@@ -16,7 +16,7 @@ const std::size_t RECTANGLE_REQUIRED_POINTS = 2;
 const std::size_t REGEX_GROUP_X = 1;
 const std::size_t REGEX_GROUP_Y = 2;
 
-std::vector<sf::Vector2f> extractPoints(
+std::vector<sf::Vector2f> ExtractPoints(
   const std::string& arguments,
   const std::string& pattern)
 {
@@ -42,16 +42,16 @@ RectangleCreator::RectangleCreator() = default;
 
 RectangleCreator::~RectangleCreator() = default;
 
-RectangleCreator& RectangleCreator::getInstance()
+RectangleCreator& RectangleCreator::GetInstance()
 {
   static RectangleCreator instance;
   return instance;
 }
 
-std::shared_ptr<IShape> RectangleCreator::createShape(
+std::shared_ptr<IShape> RectangleCreator::CreateShape(
   const std::string& arguments) const
 {
-  auto points = extractPoints(arguments, RECTANGLE_POINT_REGEX);
+  auto points = ExtractPoints(arguments, RECTANGLE_POINT_REGEX);
   if (points.size() >= RECTANGLE_REQUIRED_POINTS)
   {
     return std::make_shared<Rectangle>(

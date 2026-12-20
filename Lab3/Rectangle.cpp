@@ -24,7 +24,7 @@ Rectangle::Rectangle(
   , width_(std::abs(secondX - firstX))
   , height_(std::abs(secondY - firstY))
 {
-  auto& shape = static_cast<sf::RectangleShape&>(getAdaptedShape());
+  auto& shape = static_cast<sf::RectangleShape&>(GetAdaptedShape());
   shape.setSize(sf::Vector2f(width_, height_));
   shape.setPosition(leftTop_);
   shape.setFillColor(DEFAULT_FILL_COLOR);
@@ -32,39 +32,39 @@ Rectangle::Rectangle(
   shape.setOutlineThickness(DEFAULT_OUTLINE_THICKNESS);
 }
 
-double Rectangle::getPerimeter() const
+double Rectangle::GetPerimeter() const
 {
   double widthValue = static_cast<double>(width_);
   double heightValue = static_cast<double>(height_);
   return PERIMETER_MULTIPLIER * (widthValue + heightValue);
 }
 
-double Rectangle::getArea() const
+double Rectangle::GetArea() const
 {
   return static_cast<double>(width_) * static_cast<double>(height_);
 }
 
-std::string Rectangle::getName() const
+std::string Rectangle::GetName() const
 {
   return SHAPE_NAME;
 }
 
-void Rectangle::accept(IShapeVisitor& visitor) const
+void Rectangle::Accept(IShapeVisitor& visitor) const
 {
-  visitor.visit(*this);
+  visitor.Visit(*this);
 }
 
-float Rectangle::getWidth() const
+float Rectangle::GetWidth() const
 {
   return width_;
 }
 
-float Rectangle::getHeight() const
+float Rectangle::GetHeight() const
 {
   return height_;
 }
 
-sf::Vector2f Rectangle::getLeftTop() const
+sf::Vector2f Rectangle::GetLeftTop() const
 {
   return leftTop_;
 }

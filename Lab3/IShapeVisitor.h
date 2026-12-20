@@ -10,9 +10,9 @@ class IShapeVisitor
 public:
   virtual ~IShapeVisitor() = default;
 
-  virtual void visit(const Circle& circle) = 0;
-  virtual void visit(const Rectangle& rectangle) = 0;
-  virtual void visit(const Triangle& triangle) = 0;
+  virtual void Visit(const Circle& circle) = 0;
+  virtual void Visit(const Rectangle& rectangle) = 0;
+  virtual void Visit(const Triangle& triangle) = 0;
 };
 
 #endif

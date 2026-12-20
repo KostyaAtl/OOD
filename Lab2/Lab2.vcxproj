@@ -84,6 +84,8 @@
     <ClCompile Include="RectangleCreator.cpp" />
     <ClCompile Include="TriangleCreator.cpp" />
     <ClCompile Include="ShapeController.cpp" />
+    <ClCompile Include="ShapeWindow.cpp" />
+    <ClCompile Include="Application.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="IShape.h" />
@@ -96,6 +98,8 @@
     <ClInclude Include="RectangleCreator.h" />
     <ClInclude Include="TriangleCreator.h" />
     <ClInclude Include="ShapeController.h" />
+    <ClInclude Include="ShapeWindow.h" />
+    <ClInclude Include="Application.h" />
   </ItemGroup>
   <ItemGroup>
     <None Include="input.txt" />
