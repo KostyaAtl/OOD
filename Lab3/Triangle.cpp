@@ -2,6 +2,8 @@
 #include <cstddef>
 #include <memory>
 
+#include <SFML/Graphics.hpp>
+
 #include "IShapeVisitor.h"
 #include "Triangle.h"
 
@@ -17,7 +19,7 @@ const sf::Color DEFAULT_OUTLINE_COLOR = sf::Color::White;
 const sf::Color DEFAULT_FILL_COLOR = sf::Color(255, 127, 80, 180);
 const float DEFAULT_OUTLINE_THICKNESS = 2.0f;
 
-double GetDistance(const sf::Vector2f& first, const sf::Vector2f& second)
+double GetDistance(const Point& first, const Point& second)
 {
   double deltaX = static_cast<double>(first.x) - static_cast<double>(second.x);
   double deltaY = static_cast<double>(first.y) - static_cast<double>(second.y);
@@ -26,18 +28,18 @@ double GetDistance(const sf::Vector2f& first, const sf::Vector2f& second)
 }
 
 Triangle::Triangle(
-  const sf::Vector2f& vertex1,
-  const sf::Vector2f& vertex2,
-  const sf::Vector2f& vertex3)
+  const Point& vertex1,
+  const Point& vertex2,
+  const Point& vertex3)
   : ShapeAdapter(std::make_unique<sf::ConvexShape>(TRIANGLE_VERTEX_COUNT))
   , vertex1_(vertex1)
   , vertex2_(vertex2)
   , vertex3_(vertex3)
 {
   auto& shape = static_cast<sf::ConvexShape&>(GetAdaptedShape());
-  shape.setPoint(VERTEX_INDEX_0, vertex1_);
-  shape.setPoint(VERTEX_INDEX_1, vertex2_);
-  shape.setPoint(VERTEX_INDEX_2, vertex3_);
+  shape.setPoint(VERTEX_INDEX_0, sf::Vector2f(vertex1_.x, vertex1_.y));
+  shape.setPoint(VERTEX_INDEX_1, sf::Vector2f(vertex2_.x, vertex2_.y));
+  shape.setPoint(VERTEX_INDEX_2, sf::Vector2f(vertex3_.x, vertex3_.y));
   shape.setFillColor(DEFAULT_FILL_COLOR);
   shape.setOutlineColor(DEFAULT_OUTLINE_COLOR);
   shape.setOutlineThickness(DEFAULT_OUTLINE_THICKNESS);
@@ -72,17 +74,17 @@ void Triangle::Accept(IShapeVisitor& visitor) const
   visitor.Visit(*this);
 }
 
-sf::Vector2f Triangle::GetVertex1() const
+Point Triangle::GetVertex1() const
 {
   return vertex1_;
 }
 
-sf::Vector2f Triangle::GetVertex2() const
+Point Triangle::GetVertex2() const
 {
   return vertex2_;
 }
 
-sf::Vector2f Triangle::GetVertex3() const
+Point Triangle::GetVertex3() const
 {
   return vertex3_;
 }

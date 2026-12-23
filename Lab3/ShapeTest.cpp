@@ -18,6 +18,7 @@
 #include "IShape.h"
 #include "IShapeCreator.h"
 #include "IShapeVisitor.h"
+#include "Point.h"
 #include "Rectangle.h"
 #include "RectangleCreator.h"
 #include "ShapeController.h"
@@ -84,7 +85,7 @@ public:
     return lastWidth_;
   }
 
-  sf::Vector2f GetLastVertex2() const
+  Point GetLastVertex2() const
   {
     return lastVertex2_;
   }
@@ -96,7 +97,7 @@ private:
   int triangleCount_ = 0;
   float lastRadius_ = 0.0f;
   float lastWidth_ = 0.0f;
-  sf::Vector2f lastVertex2_;
+  Point lastVertex2_;
 };
 }
 
@@ -106,9 +107,9 @@ TEST_CASE("Double dispatch via Accept invokes concrete visitor overloads")
   shapes.push_back(std::make_shared<Circle>(10.0f, 20.0f, 15.0f));
   shapes.push_back(std::make_shared<Rectangle>(0.0f, 0.0f, 40.0f, 25.0f));
   shapes.push_back(std::make_shared<Triangle>(
-    sf::Vector2f(0.0f, 0.0f),
-    sf::Vector2f(12.0f, 34.0f),
-    sf::Vector2f(5.0f, 0.0f)));
+    Point{0.0f, 0.0f},
+    Point{12.0f, 34.0f},
+    Point{5.0f, 0.0f}));
 
   RecordingVisitor visitor;
   for (const auto& shape : shapes)
@@ -154,13 +155,13 @@ TEST_CASE("ShapePrintVisitor formats normal and degenerate shapes")
   std::ostringstream triangleStream;
   ShapePrintVisitor trianglePrinter(triangleStream);
   Triangle normalTriangle(
-    sf::Vector2f(0.0f, 0.0f),
-    sf::Vector2f(30.0f, 0.0f),
-    sf::Vector2f(0.0f, 40.0f));
+    Point{0.0f, 0.0f},
+    Point{30.0f, 0.0f},
+    Point{0.0f, 40.0f});
   Triangle collinearTriangle(
-    sf::Vector2f(100.0f, 100.0f),
-    sf::Vector2f(200.0f, 200.0f),
-    sf::Vector2f(150.0f, 150.0f));
+    Point{100.0f, 100.0f},
+    Point{200.0f, 200.0f},
+    Point{150.0f, 150.0f});
   static_cast<const IShape&>(normalTriangle).Accept(trianglePrinter);
   static_cast<const IShape&>(collinearTriangle).Accept(trianglePrinter);
   std::string expectedTriangles =
@@ -319,9 +320,9 @@ TEST_CASE("Rectangle normalizes coordinates and handles degenerate cases")
 
 TEST_CASE("Triangle calculates area regardless of vertex winding order")
 {
-  sf::Vector2f vertex1(0.0f, 0.0f);
-  sf::Vector2f vertex2(30.0f, 0.0f);
-  sf::Vector2f vertex3(0.0f, 40.0f);
+  Point vertex1{0.0f, 0.0f};
+  Point vertex2{30.0f, 0.0f};
+  Point vertex3{0.0f, 40.0f};
 
   Triangle triangleCcw(vertex1, vertex2, vertex3);
   Triangle triangleCw(vertex1, vertex3, vertex2);
@@ -332,9 +333,9 @@ TEST_CASE("Triangle calculates area regardless of vertex winding order")
   CHECK(triangleCw.GetArea() == Approx(600.0));
 
   Triangle coincident(
-    sf::Vector2f(50.0f, 50.0f),
-    sf::Vector2f(50.0f, 50.0f),
-    sf::Vector2f(50.0f, 50.0f));
+    Point{50.0f, 50.0f},
+    Point{50.0f, 50.0f},
+    Point{50.0f, 50.0f});
   CHECK(coincident.GetPerimeter() == Approx(0.0));
   CHECK(coincident.GetArea() == Approx(0.0));
 }

@@ -4,6 +4,8 @@
 #include <sstream>
 #include <stdexcept>
 
+#include <SFML/Graphics.hpp>
+
 #include "Circle.h"
 
 namespace
@@ -23,7 +25,7 @@ const float ZERO_RADIUS = 0.0f;
 Circle::Circle(float centerX, float centerY, float radius)
   : ShapeAdapter(std::make_unique<sf::CircleShape>())
   , radius_(radius)
-  , center_(centerX, centerY)
+  , center_{centerX, centerY}
 {
   if (radius < ZERO_RADIUS)
   {
@@ -70,7 +72,7 @@ float Circle::GetRadius() const
   return radius_;
 }
 
-sf::Vector2f Circle::GetCenter() const
+Point Circle::GetCenter() const
 {
   return center_;
 }

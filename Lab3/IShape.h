@@ -3,7 +3,10 @@
 
 #include <string>
 
-#include <SFML/Graphics.hpp>
+namespace sf
+{
+class RenderWindow;
+}
 
 class IShapeVisitor;
 

@@ -89,6 +89,7 @@
     <ClCompile Include="Application.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="Point.h" />
     <ClInclude Include="IShape.h" />
     <ClInclude Include="IShapeVisitor.h" />
     <ClInclude Include="ShapeAdapter.h" />

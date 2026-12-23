@@ -2,8 +2,7 @@
 #include <regex>
 #include <vector>
 
-#include <SFML/Graphics.hpp>
-
+#include "Point.h"
 #include "Triangle.h"
 #include "TriangleCreator.h"
 
@@ -16,7 +15,7 @@ const std::size_t TRIANGLE_REQUIRED_POINTS = 3;
 const std::size_t REGEX_GROUP_X = 1;
 const std::size_t REGEX_GROUP_Y = 2;
 
-std::vector<sf::Vector2f> ExtractPoints(
+std::vector<Point> ExtractPoints(
   const std::string& arguments,
   const std::string& pattern)
 {
@@ -27,12 +26,12 @@ std::vector<sf::Vector2f> ExtractPoints(
     regexPattern);
   auto wordsEnd = std::sregex_iterator();
 
-  std::vector<sf::Vector2f> points;
+  std::vector<Point> points;
   for (auto iterator = wordsBegin; iterator != wordsEnd; ++iterator)
   {
     float coordinateX = std::stof((*iterator)[REGEX_GROUP_X].str());
     float coordinateY = std::stof((*iterator)[REGEX_GROUP_Y].str());
-    points.emplace_back(coordinateX, coordinateY);
+    points.push_back(Point{coordinateX, coordinateY});
   }
   return points;
 }

@@ -11,6 +11,7 @@
 
 #include "Application.h"
 #include "Circle.h"
+#include "Point.h"
 #include "Rectangle.h"
 #include "ShapeController.h"
 #include "Triangle.h"
@@ -105,9 +106,9 @@ TEST_CASE("Rectangle handles degenerate zero width, height and point cases")
 
 TEST_CASE("Triangle calculates perimeter, area and vertex order invariance")
 {
-  sf::Vector2f vertex1(0.0f, 0.0f);
-  sf::Vector2f vertex2(30.0f, 0.0f);
-  sf::Vector2f vertex3(0.0f, 40.0f);
+  Point vertex1{0.0f, 0.0f};
+  Point vertex2{30.0f, 0.0f};
+  Point vertex3{0.0f, 40.0f};
 
   Triangle triangleCcw(vertex1, vertex2, vertex3);
   Triangle triangleCw(vertex1, vertex3, vertex2);
@@ -121,9 +122,9 @@ TEST_CASE("Triangle calculates perimeter, area and vertex order invariance")
   CHECK(triangleCw.GetArea() == Approx(600.0));
 
   Triangle negativeCoords(
-    sf::Vector2f(-10.0f, -10.0f),
-    sf::Vector2f(20.0f, -10.0f),
-    sf::Vector2f(5.0f, 10.0f));
+    Point{-10.0f, -10.0f},
+    Point{20.0f, -10.0f},
+    Point{5.0f, 10.0f});
   CHECK(negativeCoords.GetArea() == Approx(300.0));
   CHECK(negativeCoords.GetPerimeter() == Approx(80.0));
 }
@@ -131,17 +132,17 @@ TEST_CASE("Triangle calculates perimeter, area and vertex order invariance")
 TEST_CASE("Triangle handles collinear and coincident degenerate cases")
 {
   Triangle collinear(
-    sf::Vector2f(100.0f, 100.0f),
-    sf::Vector2f(200.0f, 200.0f),
-    sf::Vector2f(150.0f, 150.0f));
+    Point{100.0f, 100.0f},
+    Point{200.0f, 200.0f},
+    Point{150.0f, 150.0f});
   CHECK(collinear.GetArea() == Approx(0.0));
   CHECK(collinear.GetPerimeter() == Approx(282.8427).epsilon(EPSILON));
   CHECK(collinear.ToString() == "TRIANGLE: P=283; S=0");
 
   Triangle coincident(
-    sf::Vector2f(50.0f, 50.0f),
-    sf::Vector2f(50.0f, 50.0f),
-    sf::Vector2f(50.0f, 50.0f));
+    Point{50.0f, 50.0f},
+    Point{50.0f, 50.0f},
+    Point{50.0f, 50.0f});
   CHECK(coincident.GetPerimeter() == Approx(0.0));
   CHECK(coincident.GetArea() == Approx(0.0));
   CHECK(coincident.ToString() == "TRIANGLE: P=0; S=0");

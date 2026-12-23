@@ -88,6 +88,7 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="catch.hpp" />
+    <ClInclude Include="Point.h" />
     <ClInclude Include="IShape.h" />
     <ClInclude Include="ShapeAdapter.h" />
     <ClInclude Include="Circle.h" />

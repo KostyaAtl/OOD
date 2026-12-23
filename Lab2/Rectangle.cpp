@@ -3,6 +3,8 @@
 #include <memory>
 #include <sstream>
 
+#include <SFML/Graphics.hpp>
+
 #include "Rectangle.h"
 
 namespace
@@ -22,13 +24,13 @@ Rectangle::Rectangle(
   float secondX,
   float secondY)
   : ShapeAdapter(std::make_unique<sf::RectangleShape>())
-  , leftTop_(std::min(firstX, secondX), std::min(firstY, secondY))
+  , leftTop_{std::min(firstX, secondX), std::min(firstY, secondY)}
   , width_(std::abs(secondX - firstX))
   , height_(std::abs(secondY - firstY))
 {
   auto& shape = static_cast<sf::RectangleShape&>(GetAdaptedShape());
   shape.setSize(sf::Vector2f(width_, height_));
-  shape.setPosition(leftTop_);
+  shape.setPosition(sf::Vector2f(leftTop_.x, leftTop_.y));
   shape.setFillColor(DEFAULT_FILL_COLOR);
   shape.setOutlineColor(DEFAULT_OUTLINE_COLOR);
   shape.setOutlineThickness(DEFAULT_OUTLINE_THICKNESS);
@@ -71,7 +73,7 @@ float Rectangle::GetHeight() const
   return height_;
 }
 
-sf::Vector2f Rectangle::GetLeftTop() const
+Point Rectangle::GetLeftTop() const
 {
   return leftTop_;
 }

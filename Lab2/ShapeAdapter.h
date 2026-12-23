@@ -5,6 +5,11 @@
 
 #include "IShape.h"
 
+namespace sf
+{
+class Shape;
+}
+
 class ShapeAdapter : public IShape
 {
 public:

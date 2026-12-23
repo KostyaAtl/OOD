@@ -3,8 +3,7 @@
 
 #include <string>
 
-#include <SFML/Graphics.hpp>
-
+#include "Point.h"
 #include "ShapeAdapter.h"
 
 class Circle : public ShapeAdapter
@@ -18,11 +17,11 @@ public:
   std::string ToString() const override;
 
   float GetRadius() const;
-  sf::Vector2f GetCenter() const;
+  Point GetCenter() const;
 
 private:
   float radius_;
-  sf::Vector2f center_;
+  Point center_;
 };
 
 #endif

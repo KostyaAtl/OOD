@@ -3,31 +3,30 @@
 
 #include <string>
 
-#include <SFML/Graphics.hpp>
-
+#include "Point.h"
 #include "ShapeAdapter.h"
 
 class Triangle : public ShapeAdapter
 {
 public:
   Triangle(
-    const sf::Vector2f& vertex1,
-    const sf::Vector2f& vertex2,
-    const sf::Vector2f& vertex3);
+    const Point& vertex1,
+    const Point& vertex2,
+    const Point& vertex3);
 
   double GetPerimeter() const override;
   double GetArea() const override;
   std::string GetName() const override;
   std::string ToString() const override;
 
-  sf::Vector2f GetVertex1() const;
-  sf::Vector2f GetVertex2() const;
-  sf::Vector2f GetVertex3() const;
+  Point GetVertex1() const;
+  Point GetVertex2() const;
+  Point GetVertex3() const;
 
 private:
-  sf::Vector2f vertex1_;
-  sf::Vector2f vertex2_;
-  sf::Vector2f vertex3_;
+  Point vertex1_;
+  Point vertex2_;
+  Point vertex3_;
 };
 
 #endif

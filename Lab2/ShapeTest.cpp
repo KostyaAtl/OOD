@@ -14,6 +14,7 @@
 #include "Circle.h"
 #include "CircleCreator.h"
 #include "IShapeCreator.h"
+#include "Point.h"
 #include "Rectangle.h"
 #include "RectangleCreator.h"
 #include "ShapeController.h"
@@ -157,9 +158,9 @@ TEST_CASE("Rectangle normalizes coordinates and handles degenerate cases")
 
 TEST_CASE("Triangle calculates area regardless of vertex winding order")
 {
-  sf::Vector2f vertex1(0.0f, 0.0f);
-  sf::Vector2f vertex2(30.0f, 0.0f);
-  sf::Vector2f vertex3(0.0f, 40.0f);
+  Point vertex1{0.0f, 0.0f};
+  Point vertex2{30.0f, 0.0f};
+  Point vertex3{0.0f, 40.0f};
 
   Triangle triangleCcw(vertex1, vertex2, vertex3);
   Triangle triangleCw(vertex1, vertex3, vertex2);
@@ -170,9 +171,9 @@ TEST_CASE("Triangle calculates area regardless of vertex winding order")
   CHECK(triangleCw.GetArea() == Approx(600.0));
 
   Triangle coincident(
-    sf::Vector2f(50.0f, 50.0f),
-    sf::Vector2f(50.0f, 50.0f),
-    sf::Vector2f(50.0f, 50.0f));
+    Point{50.0f, 50.0f},
+    Point{50.0f, 50.0f},
+    Point{50.0f, 50.0f});
   CHECK(coincident.GetPerimeter() == Approx(0.0));
   CHECK(coincident.GetArea() == Approx(0.0));
 }

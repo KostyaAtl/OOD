@@ -1,5 +1,7 @@
 #include <utility>
 
+#include <SFML/Graphics.hpp>
+
 #include "ShapeAdapter.h"
 
 ShapeAdapter::ShapeAdapter(std::unique_ptr<sf::Shape> shape)

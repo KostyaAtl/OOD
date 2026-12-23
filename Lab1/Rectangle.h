@@ -3,8 +3,7 @@
 
 #include <string>
 
-#include <SFML/Graphics.hpp>
-
+#include "Point.h"
 #include "ShapeAdapter.h"
 
 class Rectangle : public ShapeAdapter
@@ -19,10 +18,10 @@ public:
 
   float GetWidth() const;
   float GetHeight() const;
-  sf::Vector2f GetLeftTop() const;
+  Point GetLeftTop() const;
 
 private:
-  sf::Vector2f leftTop_;
+  Point leftTop_;
   float width_;
   float height_;
 };
